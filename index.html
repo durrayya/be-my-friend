@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>FRIENDS</title>
+
+	<link rel="stylesheet" type="text/css" href="FRIENDS.css">
+</head>
+
+
+<body>
+<div class = "QBox">
+<h1>Will YOU be MY FRIEND? 💕</h1>
+<div>
+	
+</div class = btn>
+<button type="submit" class="btn1">YES </button>
+<button type="submit" class="btn">NO </button>
+</div> 
+
+
+<script>
+    const noBtn = document.querySelector('.btn');
+
+    noBtn.addEventListener('mouseover', () => {
+        // Calculate a random position within the screen width and height
+        // We subtract the button's size so it doesn't move off the edge
+        const x = Math.floor(Math.random() * (window.innerWidth - noBtn.offsetWidth));
+        const y = Math.floor(Math.random() * (window.innerHeight - noBtn.offsetHeight));
+
+        // Move the button to that random spot
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    });
+
+    // This makes it work for fingers on a phone too!
+noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault(); // Stops the phone from clicking the button
+    moveButton(); // Run your random position logic
+});
+
+</script>
+
+<script>
+const yesBtn = document.querySelector('.btn1');
+const yayPopup = document.getElementById('YAY');
+
+yesBtn.addEventListener('click', () => {
+    // Remove the hidden class so the popup appears
+    YAY.classList.remove('hidden');
+    
+    // Optional: Hide the QBox so only the YAY shows
+    document.querySelector('.QBox').style.display = 'none';
+});</script>
+
+
+<div id="YAY" class="popup hidden">
+	<h1>"YAY"😁</h1>
+</div>
+
+
+</body>
+
+
+
+
+
+</html>
